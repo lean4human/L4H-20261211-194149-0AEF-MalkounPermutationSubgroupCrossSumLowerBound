@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-194149-0AEF-MalkounPermutationSubgroupCrossSumLowerBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a nonnegative integer $n$, let $G$ and $K$ be subgroups of the symmetric group $S_n$ on $\\{1,\\ldots,n\\}$. For a complex Hermitian positive semidefinite $n\\times n$ matrix $H=(h_{ij})$, define\n\n$$f_{G,K}(H)=\\sum_{\\sigma\\in G}\\sum_{\\tau\\in K}\\prod_{i=1}^{n} h_{\\sigma(i),\\tau(i)}.$$\n\nFor every $n$ and every pair $G,K$, does there exist a real constant $c>0$ depending only on $n,G,K$ such that the following holds for every such matrix $H$?\n\n$$\\operatorname{Re}\\bigl(f_{G,K}(H)\\bigr)\\ge c\\prod_{i=1}^{n}h_{ii}.$$",
+          "title": "Malkoun’s lower-bound question for two permutation subgroups",
+          "value": "The question asks whether a diagonal-product lower bound, as in the permanent analogue of Hadamard’s inequality, extends to a sum involving two arbitrary permutation subgroups."
+        },
+        "zh": {
+          "statement": "给定非负整数 $n$，设 $G$ 和 $K$ 是指标集 $\\{1,\\ldots,n\\}$ 上的对称群 $S_n$ 的子群。对复 Hermitian 半正定 $n\\times n$ 矩阵 $H=(h_{ij})$，定义\n\n$$f_{G,K}(H)=\\sum_{\\sigma\\in G}\\sum_{\\tau\\in K}\\prod_{i=1}^{n} h_{\\sigma(i),\\tau(i)}.$$\n\n对每个 $n$ 及每对子群 $G,K$，是否存在仅依赖于 $n,G,K$ 的实常数 $c>0$，使下列不等式对每个这样的矩阵 $H$ 都成立？\n\n$$\\operatorname{Re}\\bigl(f_{G,K}(H)\\bigr)\\ge c\\prod_{i=1}^{n}h_{ii}.$$",
+          "title": "Malkoun 的两个置换子群交叉和下界问题",
+          "value": "这个问题考察 Hadamard 不等式的积和式类比中的对角元乘积下界，能否推广到涉及两个任意置换子群的交叉和。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Malkoun"
+        ],
+        "locator": "Question 456248, opening paragraph, main inequality following the definition of the cross-sum. In the version last edited on October 14, 2023 (UTC).",
+        "path": "README.md",
+        "prior_credit": "Malkoun posed the question on MathOverflow. Trureturing refuted the full assertion by computing a negative real cross-sum with positive diagonal product in dimension seven.",
+        "revision": "15c8f4b65c0054d5f9282f83877308ef67565edd",
+        "sha256": "216ff44e347eb82be1e3ed09ff71f3037a8959d4e629a63f65a2aac3746a3ac4"
+      },
+      "state": "preparing",
+      "target_digest": "d76dcaea52bf78b683c0dd7341b076d528ebec090dcc637f99fd3462bdfe8096"
+    }
+  }
 }
