@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "In dimension zero the empty index type has one permutation and the sole subgroup contains it.",
+      "clause": "dimension-and-subgroups",
+      "conclusion": "The dimension and subgroup pair are the outer inputs for choosing the proposed lower-bound constant.",
+      "definitions": "The successor labeling identifies the finite Lean index type with the source index set from one through the dimension.",
+      "dependencies": "Mathlib supplies permutations of a finite type and its subgroup type. The passage to one-based labels is a bijection.",
+      "hypotheses": "The source allows both subgroups to range over all subgroups of the common symmetric group.",
+      "nonvacuity": "Identity permutations exist in every dimension, and both the trivial and full permutation subgroups are permitted.",
+      "quantifiers": "Every natural-number dimension and every pair of subgroups of its symmetric group are universally quantified.",
+      "scope_and_credit": "These unrestricted group quantifiers belong to Malkoun’s opening MathOverflow question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive semidefinite domain includes matrices with a kernel, matrices with zero diagonal entries, and the empty matrix.",
+      "clause": "matrix-domain-and-hypotheses",
+      "conclusion": "An admissible matrix must meet the same lower bound with the constant already chosen for its groups and dimension.",
+      "definitions": "Both indices of the Mathlib matrix use the same finite type. The entries have complex scalar type.",
+      "dependencies": "The matrix hypotheses are the Mathlib predicates for Hermitian symmetry and positive semidefiniteness over the complex numbers.",
+      "hypotheses": "Hermitian symmetry and positive semidefiniteness are both written as antecedents. The size is fixed by the two index types.",
+      "nonvacuity": "The identity matrix satisfies both predicates, with diagonal product one, in every dimension.",
+      "quantifiers": "Once the constant is fixed, the assertion ranges over every square complex matrix of the fixed size.",
+      "scope_and_credit": "The first paragraph and the later complex Gram-matrix discussion in Malkoun’s post fix the unrestricted matrix domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero dimension both group types have one element and the product of the corresponding entries is empty and equals one.",
+      "clause": "cross-sum",
+      "conclusion": "The source and Lean expressions give the same complex cross-sum before taking its real part for comparison.",
+      "definitions": "Iterating the two finite sums agrees with the source sum over ordered pairs. The first permutation selects the row and the second the column.",
+      "dependencies": "The subgroup element values are permutations of the same finite index type. Finite sums and products use the Mathlib big-operator conventions.",
+      "hypotheses": "The expression itself is defined for any square complex matrix of the given size. Its use in the proposed bound is subject to the matrix hypotheses.",
+      "nonvacuity": "Each subgroup contains its identity element, so there is always at least the pair of identities in the sum.",
+      "quantifiers": "The two sums range independently over all elements of their respective subgroups. The product uses every index.",
+      "scope_and_credit": "The unnormalized cross-sum is Malkoun’s definition in the opening paragraph of the MathOverflow post.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same quantifier order covers the empty matrix size, for which the displayed bound admits the constant one.",
+      "clause": "uniform-positive-constant",
+      "conclusion": "For each fixed dimension and group pair, one positive real constant must give the stated lower bound on the whole matrix domain.",
+      "definitions": "The real scalar is required to be strictly positive by the first conjunct. The second conjunct gives its uniform property.",
+      "dependencies": "The Lean conjunction keeps positivity independent of the matrix antecedents and uses the ordinary strict order on real numbers.",
+      "hypotheses": "The uniform property applies to exactly the Hermitian positive semidefinite matrices of the chosen dimension.",
+      "nonvacuity": "The strictly positive diagonal product for identity matrices gives the inequality a nonzero right-hand scale in source notation.",
+      "quantifiers": "The dimension and both groups precede the existential real constant, and the universal matrix quantifier follows that choice.",
+      "scope_and_credit": "This quantifier order expresses the dependence on dimension and both groups stated by Malkoun in the main question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero diagonal product yields the comparison with zero, and the inequality remains weak at equality.",
+      "clause": "lower-bound-direction",
+      "conclusion": "The source places the real cross-sum on the greater side. Lean reverses the order in which the expressions are written by placing the scaled diagonal product to the left of less-than-or-equal.",
+      "definitions": "The real part of the complex cross-sum is compared with the positive constant times the product of the entries on the diagonal.",
+      "dependencies": "The comparison uses the local cross-sum and the Mathlib real-part map. Hermitian symmetry identifies the source diagonal product with the real product.",
+      "hypotheses": "Hermitian symmetry makes the diagonal entries real, and the positive semidefinite hypothesis selects the source matrix cone.",
+      "nonvacuity": "Identity matrices have diagonal product one, so the proposed bound has a positive right-hand side in source notation for those matrices.",
+      "quantifiers": "The comparison is required for every admissible matrix with the already selected dimension, subgroup pair, and positive constant.",
+      "scope_and_credit": "The requested weak inequality is the main displayed comparison from Malkoun’s opening paragraph. Its later negation is due to Trureturing.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero diagonal entries remain zero under real part, and in dimension zero the empty products equal one in both scalar fields.",
+      "clause": "real-diagonal",
+      "conclusion": "Using real parts of the diagonal entries in the Lean product gives the same lower-bound quantity as the source.",
+      "definitions": "A complex number fixed by conjugation is the real embedding of its real part. The same embedding takes the real product to the complex product.",
+      "dependencies": "The fixed upstream diagonal-product equality records the real embedding explicitly. The frozen proposition uses the corresponding real expression directly.",
+      "hypotheses": "The reality of the diagonal follows from the explicit Hermitian premise. Positive semidefiniteness remains the stated matrix restriction.",
+      "nonvacuity": "At the identity matrix every diagonal entry is one, so the two expressions for the diagonal product coincide on a nonzero product.",
+      "quantifiers": "For every index of every admissible matrix, the diagonal entry equals its own complex conjugate.",
+      "scope_and_credit": "The frozen assumption explains the real-valued diagonal product implicit in Malkoun’s displayed inequality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The dimension-zero branch is the boundary extension spelled out in the manuscript and follows the source formula with the empty-product convention.",
+      "clause": "empty-index-set",
+      "conclusion": "The sole cross-sum term gives real part one and the diagonal product is one, so the proposed bound holds with the constant one.",
+      "definitions": "The empty index type has exactly one permutation, so each subgroup contributes one term and both products have value one.",
+      "dependencies": "The empty case uses the standard unit for a finite empty product and the singleton sum over the identity permutation in each subgroup.",
+      "hypotheses": "Hermitian symmetry and positive semidefiniteness admit the empty square matrix, and there are no diagonal entries to check.",
+      "nonvacuity": "There is an empty square matrix on the empty index set and an identity permutation of that set, so the matrix and subgroup types are inhabited.",
+      "quantifiers": "The natural-number quantifier admits zero dimension and still places the positive constant before the universal matrix.",
+      "scope_and_credit": "The manuscript records this dimension convention explicitly. Trureturing’s dimension-seven witness settles the unrestricted assertion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "59494c842aedd7a50feaaef7b8d760e3699c29a11e93244b7cec29f462a29e1d",
+  "repository": "lean4human/L4H-20261211-194149-0AEF-MalkounPermutationSubgroupCrossSumLowerBound",
+  "reviewer_operation": "site-review-mhS5uxljgWqarar-QajYnAIWjdg_krFBEvi3Jz1TaWU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first paragraph of Malkoun’s MathOverflow question defines the whole cross-sum and asks for a positive constant depending on dimension and both subgroups. The frozen manuscript and Lean target account for the groups, all matrix hypotheses, both subgroup sums, the entry product, the dependency and positivity of the constant, and the weak real lower bound. The real diagonal and empty size conventions preserve the formula. The post’s subsidiary questions are recorded separately in the review evidence.",
+  "source_digest": "216ff44e347eb82be1e3ed09ff71f3037a8959d4e629a63f65a2aac3746a3ac4",
+  "target_id": "proposition"
+}
