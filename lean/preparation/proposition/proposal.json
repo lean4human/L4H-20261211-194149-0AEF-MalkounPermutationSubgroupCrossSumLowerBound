@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a nonnegative integer $n$, let $G$ and $K$ be subgroups of the symmetric group $S_n$ on $\\{1,\\ldots,n\\}$. For a complex Hermitian positive semidefinite $n\\times n$ matrix $H=(h_{ij})$, define",
+      "id": "dimension-and-subgroups",
+      "lean_fragment": "  ∀ (n : ℕ) (G K : Subgroup (Equiv.Perm (Fin n))),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a nonnegative integer $n$, let $G$ and $K$ be subgroups of the symmetric group $S_n$ on $\\{1,\\ldots,n\\}$. For a complex Hermitian positive semidefinite $n\\times n$ matrix $H=(h_{ij})$, define",
+      "id": "matrix-domain-and-hypotheses",
+      "lean_fragment": "    ∃ c : ℝ, 0 < c ∧ ∀ H : Matrix (Fin n) (Fin n) ℂ,\n      H.IsHermitian → H.PosSemidef →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$f_{G,K}(H)=\\sum_{\\sigma\\in G}\\sum_{\\tau\\in K}\\prod_{i=1}^{n} h_{\\sigma(i),\\tau(i)}.$$",
+      "id": "cross-sum",
+      "lean_fragment": "noncomputable def MalkounSubgroupLowerBound.crossSum {n : ℕ}\n    (G K : Subgroup (Equiv.Perm (Fin n))) (H : Matrix (Fin n) (Fin n) ℂ) : ℂ := by\n  classical\n  exact ∑ σ : G, ∑ τ : K, ∏ i, H (σ.val i) (τ.val i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $n$ and every pair $G,K$, does there exist a real constant $c>0$ depending only on $n,G,K$ such that the following holds for every such matrix $H$?",
+      "id": "uniform-positive-constant",
+      "lean_fragment": "  ∀ (n : ℕ) (G K : Subgroup (Equiv.Perm (Fin n))),\n    ∃ c : ℝ, 0 < c ∧ ∀ H : Matrix (Fin n) (Fin n) ℂ,\n      H.IsHermitian → H.PosSemidef →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\operatorname{Re}\\bigl(f_{G,K}(H)\\bigr)\\ge c\\prod_{i=1}^{n}h_{ii}.$$",
+      "id": "lower-bound-direction",
+      "lean_fragment": "      H.IsHermitian → H.PosSemidef →\n        c * (∏ i, (H i i).re) ≤ (MalkounSubgroupLowerBound.crossSum G K H).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Hermitian symmetry makes each $h_{ii}$ real.",
+      "id": "real-diagonal",
+      "lean_fragment": "      H.IsHermitian → H.PosSemidef →\n        c * (∏ i, (H i i).re) ≤ (MalkounSubgroupLowerBound.crossSum G K H).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "When $n=0$, both groups consist of the identity and each empty product equals $1$, so $c=1$ works.",
+      "id": "empty-index-set",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G K : Subgroup (Equiv.Perm (Fin n))),\n    ∃ c : ℝ, 0 < c ∧ ∀ H : Matrix (Fin n) (Fin n) ℂ,\n      H.IsHermitian → H.PosSemidef →\n        c * (∏ i, (H i i).re) ≤ (MalkounSubgroupLowerBound.crossSum G K H).re",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-15c8f4b65c0054d5f9282f83877308ef67565edd",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target fixes the dimension and the two permutation subgroups before choosing a positive real constant that must work for every complex Hermitian positive semidefinite matrix of that size.",
+      "credit": "Malkoun posed the original MathOverflow question in October 2023. Trureturing later formalized a counterexample in dimension seven using two cyclic permutation subgroups and a Gram matrix.",
+      "motivation": "Malkoun asks whether the diagonal-product lower bound familiar from the permanent extends to a cross-sum formed from two subgroup symmetrizations. The original post also connects the expression to functions on tree configurations.",
+      "statement": "For a nonnegative integer $n$, let $G$ and $K$ be subgroups of the symmetric group $S_n$ on $\\{1,\\ldots,n\\}$. For a complex Hermitian positive semidefinite $n\\times n$ matrix $H=(h_{ij})$, define\n\n$$f_{G,K}(H)=\\sum_{\\sigma\\in G}\\sum_{\\tau\\in K}\\prod_{i=1}^{n} h_{\\sigma(i),\\tau(i)}.$$\n\nFor every $n$ and every pair $G,K$, does there exist a real constant $c>0$ depending only on $n,G,K$ such that the following holds for every such matrix $H$?\n\n$$\\operatorname{Re}\\bigl(f_{G,K}(H)\\bigr)\\ge c\\prod_{i=1}^{n}h_{ii}.$$",
+      "title": "Malkoun’s lower-bound question for two permutation subgroups"
+    },
+    "zh": {
+      "contribution": "Lean 目标先固定矩阵维数和两个置换子群，再选取一个正实常数，并要求该常数适用于这个维数下的每个复 Hermitian 半正定矩阵。",
+      "credit": "Malkoun 于二〇二三年十月在 MathOverflow 提出原问题。Trureturing 后来形式化了一个用两个循环置换子群和七阶 Gram 矩阵构造的反例。",
+      "motivation": "Malkoun 询问积和式的对角元乘积下界能否推广到由两个置换子群的对称化得到的交叉和。原帖也说明了这个交叉和与树的点构型所关联函数的联系。",
+      "statement": "给定非负整数 $n$，设 $G$ 和 $K$ 是指标集 $\\{1,\\ldots,n\\}$ 上的对称群 $S_n$ 的子群。对复 Hermitian 半正定 $n\\times n$ 矩阵 $H=(h_{ij})$，定义\n\n$$f_{G,K}(H)=\\sum_{\\sigma\\in G}\\sum_{\\tau\\in K}\\prod_{i=1}^{n} h_{\\sigma(i),\\tau(i)}.$$\n\n对每个 $n$ 及每对子群 $G,K$，是否存在仅依赖于 $n,G,K$ 的实常数 $c>0$，使下列不等式对每个这样的矩阵 $H$ 都成立？\n\n$$\\operatorname{Re}\\bigl(f_{G,K}(H)\\bigr)\\ge c\\prod_{i=1}^{n}h_{ii}.$$",
+      "title": "Malkoun 的两个置换子群交叉和下界问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-194149-0AEF-MalkounPermutationSubgroupCrossSumLowerBound",
+  "review_scope": {
+    "boundary_cases": "At zero dimension the permutation group and each subgroup contain just the identity. The sole cross-sum term and the diagonal product are both empty products equal to one. For positive dimensions the target permits singular matrices and zero diagonal entries.",
+    "correspondence": {
+      "conclusion": "The real part of the cross-sum is at least the positive constant times the product of real diagonal entries. The Lean comparison places the same lower bound on the left of a less-than-or-equal relation.",
+      "correspondence": "The successor of a zero-based Lean index gives its one-based source label. Relabeling by that bijection preserves the matrix entries, subgroup actions, finitary sums, products, and the inequality.",
+      "definitions": "The original sum over ordered pairs of subgroup elements is the iterated sum over both subgroup types. Each term multiplies the matrix entries at the two permuted indices over the whole index set.",
+      "hypotheses": "Both groups are arbitrary subgroups of the symmetric group on the common index set. The matrix is square and complex, and the two Lean implications record Hermitian symmetry and positive semidefiniteness.",
+      "reviewer": "site-review-mhS5uxljgWqarar-QajYnAIWjdg_krFBEvi3Jz1TaWU",
+      "scope": "The registered assertion is the unrestricted main question. The original post separately records interest in the joint rank-two and Young-subgroup restriction, the trivial-subgroup case, and a strict-positivity reformulation.",
+      "source_statement": "The opening paragraph of MathOverflow question 456248 asks for a positive constant for each dimension and pair of permutation subgroups, uniformly over the complex Hermitian positive semidefinite matrices of that size."
+    },
+    "dependencies": "The target uses Mathlib for permutations, finite sums and products, complex real parts, and matrix predicates. It defines the cross-sum locally. The fixed Trureturing result is used by the separate disproof file.",
+    "domains": "The dimension is a natural number. The index set is finite, the entries lie in the complex numbers, and the constant and both sides of the final comparison lie in the real numbers.",
+    "nonvacuity": "Identity matrices satisfy both matrix hypotheses in every dimension. Both subgroups always contain an identity element, and the requirements include inputs with positive diagonal product.",
+    "preparer": "site-publication-15c8f4b65c0054d5f9282f83877308ef67565edd",
+    "reviewer": "site-review-mhS5uxljgWqarar-QajYnAIWjdg_krFBEvi3Jz1TaWU",
+    "source_sha256": "216ff44e347eb82be1e3ed09ff71f3037a8959d4e629a63f65a2aac3746a3ac4",
+    "target_digest": "d76dcaea52bf78b683c0dd7341b076d528ebec090dcc637f99fd3462bdfe8096"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Malkoun"
+    ],
+    "locator": "Question 456248, opening paragraph, main inequality following the definition of the cross-sum. In the version last edited on October 14, 2023 (UTC).",
+    "path": "README.md",
+    "prior_credit": "Malkoun posed the question on MathOverflow. Trureturing refuted the full assertion by computing a negative real cross-sum with positive diagonal product in dimension seven.",
+    "revision": "15c8f4b65c0054d5f9282f83877308ef67565edd",
+    "sha256": "216ff44e347eb82be1e3ed09ff71f3037a8959d4e629a63f65a2aac3746a3ac4"
+  },
+  "source_digest": "216ff44e347eb82be1e3ed09ff71f3037a8959d4e629a63f65a2aac3746a3ac4",
+  "sources": {
+    "README.md": {
+      "sha256": "216ff44e347eb82be1e3ed09ff71f3037a8959d4e629a63f65a2aac3746a3ac4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder\n\n/-- The unnormalized cross-sum over two permutation subgroups. -/\nnoncomputable def MalkounSubgroupLowerBound.crossSum {n : ℕ}\n    (G K : Subgroup (Equiv.Perm (Fin n))) (H : Matrix (Fin n) (Fin n) ℂ) : ℂ := by\n  classical\n  exact ∑ σ : G, ∑ τ : K, ∏ i, H (σ.val i) (τ.val i)\n\n/-- The unrestricted lower-bound assertion of MathOverflow question 456248. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G K : Subgroup (Equiv.Perm (Fin n))),\n    ∃ c : ℝ, 0 < c ∧ ∀ H : Matrix (Fin n) (Fin n) ℂ,\n      H.IsHermitian → H.PosSemidef →\n        c * (∏ i, (H i i).re) ≤ (MalkounSubgroupLowerBound.crossSum G K H).re\n",
+    "state": "preparing",
+    "target_digest": "d76dcaea52bf78b683c0dd7341b076d528ebec090dcc637f99fd3462bdfe8096"
+  },
+  "target_id": "proposition"
+}
