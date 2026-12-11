@@ -24,6 +24,30 @@
           "value": "这个问题考察 Hadamard 不等式的积和式类比中的对角元乘积下界，能否推广到涉及两个任意置换子群的交叉和。"
         }
       },
+      "review": {
+        "boundary_cases": "At zero dimension the permutation group and each subgroup contain just the identity. The sole cross-sum term and the diagonal product are both empty products equal to one. For positive dimensions the target permits singular matrices and zero diagonal entries.",
+        "correspondence": {
+          "conclusion": "The real part of the cross-sum is at least the positive constant times the product of real diagonal entries. The Lean comparison places the same lower bound on the left of a less-than-or-equal relation.",
+          "correspondence": "The successor of a zero-based Lean index gives its one-based source label. Relabeling by that bijection preserves the matrix entries, subgroup actions, finitary sums, products, and the inequality.",
+          "definitions": "The original sum over ordered pairs of subgroup elements is the iterated sum over both subgroup types. Each term multiplies the matrix entries at the two permuted indices over the whole index set.",
+          "hypotheses": "Both groups are arbitrary subgroups of the symmetric group on the common index set. The matrix is square and complex, and the two Lean implications record Hermitian symmetry and positive semidefiniteness.",
+          "reviewer": "site-review-mhS5uxljgWqarar-QajYnAIWjdg_krFBEvi3Jz1TaWU",
+          "scope": "The registered assertion is the unrestricted main question. The original post separately records interest in the joint rank-two and Young-subgroup restriction, the trivial-subgroup case, and a strict-positivity reformulation.",
+          "source_statement": "The opening paragraph of MathOverflow question 456248 asks for a positive constant for each dimension and pair of permutation subgroups, uniformly over the complex Hermitian positive semidefinite matrices of that size."
+        },
+        "dependencies": "The target uses Mathlib for permutations, finite sums and products, complex real parts, and matrix predicates. It defines the cross-sum locally. The fixed Trureturing result is used by the separate disproof file.",
+        "domains": "The dimension is a natural number. The index set is finite, the entries lie in the complex numbers, and the constant and both sides of the final comparison lie in the real numbers.",
+        "evidence": {
+          "audit_sha256": "9dcbd9f32c75f3b91ad2e6d33efd691fede80793e99f142d8e19bd19421d6c33",
+          "owner_pull_request": 1,
+          "proposal_sha256": "59494c842aedd7a50feaaef7b8d760e3699c29a11e93244b7cec29f462a29e1d"
+        },
+        "nonvacuity": "Identity matrices satisfy both matrix hypotheses in every dimension. Both subgroups always contain an identity element, and the requirements include inputs with positive diagonal product.",
+        "preparer": "site-publication-15c8f4b65c0054d5f9282f83877308ef67565edd",
+        "reviewer": "site-review-mhS5uxljgWqarar-QajYnAIWjdg_krFBEvi3Jz1TaWU",
+        "source_sha256": "216ff44e347eb82be1e3ed09ff71f3037a8959d4e629a63f65a2aac3746a3ac4",
+        "target_digest": "d76dcaea52bf78b683c0dd7341b076d528ebec090dcc637f99fd3462bdfe8096"
+      },
       "source": {
         "authors": [
           "Malkoun"
@@ -34,7 +58,7 @@
         "revision": "15c8f4b65c0054d5f9282f83877308ef67565edd",
         "sha256": "216ff44e347eb82be1e3ed09ff71f3037a8959d4e629a63f65a2aac3746a3ac4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d76dcaea52bf78b683c0dd7341b076d528ebec090dcc637f99fd3462bdfe8096"
     }
   }
